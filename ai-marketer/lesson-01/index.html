@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>第 1 堂｜認識你的 AI 夥伴</title>
+<style>
+:root{--bg:#0e0f12;--card:#16171c;--gold:#d4af6a;--gold2:#e9cf96;--orange:#e8823a;--text:#e6e9ee;--muted:#9aa0ab;--line:rgba(212,175,106,.25);--ok:#7fd1a0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;line-height:1.7;padding:32px 16px 48px;}
+.wrap{max-width:860px;margin:0 auto;}
+header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px;}
+.eyebrow{display:inline-block;color:var(--orange);border:1.5px solid rgba(232,130,58,.6);border-radius:4px;padding:4px 12px;font-weight:700;letter-spacing:.12em;font-size:14px;}
+h1{font-size:32px;margin-top:12px;color:#fff;}
+h1 span{color:var(--gold2);}
+.sub{color:var(--muted);margin-top:6px;font-size:15px;}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px;}
+h2{font-size:21px;color:#fff;display:flex;align-items:center;gap:10px;}
+h2 .no{font-family:Georgia,serif;color:var(--gold);font-size:24px;}
+.hint{color:var(--muted);font-size:14px;margin-top:4px;}
+.prompt{position:relative;margin-top:14px;background:#0b0c0f;border:1.5px solid rgba(212,175,106,.5);border-radius:10px;padding:16px 18px 16px 18px;font-size:18px;font-weight:700;color:#fff;white-space:pre-wrap;}
+.copy{margin-top:10px;background:var(--gold);color:#14100b;border:none;border-radius:8px;padding:8px 18px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;}
+.copy.done{background:var(--ok);}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;}
+th{color:var(--gold2);border-bottom:1.5px solid rgba(212,175,106,.5);padding:8px 6px;text-align:center;}
+th:first-child,td:first-child{text-align:left;}
+td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:center;}
+td:first-child{color:#fff;font-weight:700;}
+.y{color:var(--ok);font-weight:800;}.p{color:var(--orange);font-weight:800;}.x{color:#6b717c;}
+.path td{text-align:left;font-size:14px;}
+.path th{text-align:left;}
+.legend{color:var(--muted);font-size:13px;margin-top:8px;}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.pick div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;}
+.pick b{display:block;color:var(--gold2);margin-top:4px;}
+ul{margin-top:10px;padding-left:20px;}
+li{margin:6px 0;}
+.check{margin-top:12px;color:var(--gold2);font-weight:700;}
+footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacing:.08em;margin-top:28px;}
+@media (max-width:600px){.pick{grid-template-columns:1fr;}h1{font-size:26px;}table{font-size:13px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="eyebrow">第 1 堂｜學員專屬小卡</span>
+<h1>認識你的 <span>AI 夥伴</span></h1>
+<div class="sub">12/8（二）・按「複製」就能直接貼到 AI 裡</div>
+</header>
+
+<section>
+<h2><span class="no">01</span>三行自我介紹</h2>
+<div class="hint">把「……」換成你自己的內容。<b style="color:var(--orange)">請存起來，週四還會用到！</b></div>
+<div class="prompt" id="p1">我的工作是……
+我想學……
+我想用 AI 來……</div>
+<button class="copy" data-target="p1">複製</button>
+</section>
+
+<section>
+<h2><span class="no">02</span>同一個問題，問三家</h2>
+<div class="hint">分別貼到 ChatGPT、Gemini、Claude，比較長度、排版、口氣。</div>
+<div class="prompt" id="p2">我想開始用 AI 幫我的工作，給我三個建議。</div>
+<button class="copy" data-target="p2">複製</button>
+<div class="check">✓ 檢查：三家的回答，是不是都有點空泛？週四我們讓 AI 認識你，再問一次。</div>
+</section>
+
+<section>
+<h2><span class="no">03</span>三家網址</h2>
+<table>
+<tr><th>AI</th><th style="text-align:left">網址</th><th style="text-align:left">個性</th></tr>
+<tr><td>ChatGPT</td><td style="text-align:left">chatgpt.com</td><td style="text-align:left">全能型，什麼都能做一點</td></tr>
+<tr><td>Gemini</td><td style="text-align:left">gemini.google.com</td><td style="text-align:left">跟 Google 全家桶串在一起</td></tr>
+<tr><td>Claude</td><td style="text-align:left">claude.ai</td><td style="text-align:left">很會寫、很會做東西，不能畫圖</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="no">04</span>東西在哪裡？</h2>
+<div class="hint">電腦網頁版的位置。手機版、付費版的畫面會有點不同。</div>
+<table class="path"><tr><th>想做的事</th><th>ChatGPT</th><th>Gemini</th><th>Claude</th></tr><tr><td>開新對話</td><td>左上「新對話」</td><td>左上「新對話」</td><td>左上「新增」</td></tr><tr><td>找舊對話</td><td>側邊欄的放大鏡</td><td>側邊欄的放大鏡</td><td>側邊欄「搜尋」</td></tr><tr><td>長期主題</td><td>側邊欄「專案」</td><td>側邊欄「筆記本」</td><td>側邊欄「專案」</td></tr><tr><td>上傳檔案</td><td>「＋」→ 新增相片與檔案</td><td>「＋」→ 上傳檔案</td><td>「＋」→ 上傳或新增檔案</td></tr><tr><td>畫圖</td><td>「＋」→ 製作圖像</td><td>「＋」→ 建立圖像</td><td>不能畫圖</td></tr><tr><td>深度研究</td><td>「＋」→ 深度研究</td><td>「＋」→ 更多工具 → Deep Research</td><td>付費版「＋」→ 研究</td></tr><tr><td>讓它多想</td><td>輸入框的「思考」按鈕</td><td>模型名稱（免費只有「自動」）</td><td>模型名稱 → 投入程度</td></tr><tr><td>找回作品</td><td>側邊欄「⋯」→ 圖像</td><td>側邊欄「媒體庫」</td><td>側邊欄「成品」</td></tr><tr><td>看方案、升級</td><td>左下頭像 → 升級方案</td><td>左下齒輪 → 升級</td><td>左下頭像 → 升級方案</td></tr></table>
+<div class="legend">查核日期：2026/12/08</div>
+</section>
+
+<section>
+<h2><span class="no">05</span>功能地圖</h2>
+<div class="hint">哪個功能，去哪一家找？</div>
+<table>
+<tr><th>功能</th><th>ChatGPT</th><th>Gemini</th><th>Claude</th></tr>
+<tr><td>搜尋</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+<tr><td>深度研究</td><td><span class="y">●</span> 有限次數</td><td><span class="y">●</span> 有限次數</td><td class="p">付費</td></tr>
+<tr><td>畫圖</td><td><span class="y">●</span> 少量</td><td class="y">●</td><td class="x">—</td></tr>
+<tr><td>影片</td><td class="x">—</td><td>App 內<span class="p">付費</span>；Vids、Flow 有免費額度</td><td class="x">—</td></tr>
+<tr><td>專案／筆記本</td><td class="y">●</td><td class="y">●</td><td><span class="y">●</span> 5 個</td></tr>
+<tr><td>記憶</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+<tr><td>語音對話</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+<tr><td>做東西（文件、網頁）</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+<tr><td>Skills</td><td>逐步開放</td><td><span class="y">●</span> 18 歲以上</td><td class="y">●</td></tr>
+</table>
+<div class="legend"><span class="y">●</span> 免費可用　<span class="p">付費</span> 付費方案才有　<span class="x">—</span> 沒有（或要另外的工具）<br>查核日期：2026/12/08。AI 更新很快，以各家官網為準。</div>
+</section>
+
+<section>
+<h2><span class="no">06</span>只付一家的話，怎麼選？</h2>
+<div class="pick">
+<div>每天都用 Gmail、雲端硬碟、YouTube<b>→ 先試 Gemini</b></div>
+<div>什麼都想做一點、常畫圖、喜歡語音<b>→ 先試 ChatGPT</b></div>
+<div>常寫長文、做簡報網頁、需要深入討論<b>→ 先試 Claude</b></div>
+<div>還不確定<b>→ 三家免費版各用一個月</b></div>
+</div>
+<div class="check">✓ 什麼時候該付費？當你開始被額度擋住，而且覺得「好可惜」的時候。</div>
+</section>
+
+<section>
+<h2><span class="no">07</span>AI 安全三守則</h2>
+<ul>
+<li><b>不貼個資和機密</b>：真的要處理，先把名字換成「客戶 A」再貼。</li>
+<li><b>AI 會說錯</b>：打開搜尋、請它附出處，重要的事自己確認。</li>
+<li><b>注意版權</b>：AI 生成的圖和影片，商用前先確認授權。</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="no">08</span>這週的小作業</h2>
+<ul>
+<li>用三家 AI，各問一個你生活或工作上的問題。</li>
+<li>週四跟大家分享：你覺得哪一家最合你？</li>
+</ul>
+<div class="check">✓ 別忘了：三行自我介紹要存好！</div>
+</section>
+
+<footer>OathWoven × Sylas｜學員專屬提示詞小卡</footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.target).innerText;
+    var done=function(){b.textContent='已複製 ✓';b.classList.add('done');setTimeout(function(){b.textContent='複製';b.classList.remove('done');},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done();});}
+    else{fallback(t);done();}
+  });
+});
+function fallback(t){try{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}catch(e){}}
+</script>
+</body>
+</html>

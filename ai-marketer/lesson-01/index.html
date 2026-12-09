@@ -133,15 +133,19 @@ footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacin
 <footer>OathWoven × Sylas｜學員專屬提示詞小卡</footer>
 </div>
 <script>
+function selectText(el){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}}
+function fallback(t){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}}
 document.querySelectorAll('.copy').forEach(function(b){
   b.addEventListener('click',function(){
-    var t=document.getElementById(b.dataset.target).innerText;
-    var done=function(){b.textContent='已複製 ✓';b.classList.add('done');setTimeout(function(){b.textContent='複製';b.classList.remove('done');},1600);};
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done();});}
-    else{fallback(t);done();}
+    var el=document.getElementById(b.dataset.target),t=el.innerText;
+    var show=function(ok){
+      if(ok){b.textContent='已複製 ✓';b.classList.add('done');setTimeout(function(){b.textContent='複製';b.classList.remove('done');},1600);}
+      else{selectText(el);b.textContent='請選取文字手動複製';setTimeout(function(){b.textContent='複製';},3500);}
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){show(true);},function(){show(fallback(t));});}
+    else{show(fallback(t));}
   });
 });
-function fallback(t){try{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}catch(e){}}
 </script>
 </body>
 </html>

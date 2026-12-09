@@ -51,6 +51,7 @@ footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacin
 
 <section>
 <h2><span class="no">01</span>你的 AI 名片（個人化範本）</h2>
+<div class="hint" style="margin-bottom:6px">回家自己做的話：<b style="color:var(--orange)">先做第 04 節的「設定前」</b>，再回來寫名片。</div>
 <div class="hint">把（　）換成你自己的內容。<b style="color:var(--orange)">最後一句不要刪</b>——它決定 AI 是鏡子，還是夥伴。</div>
 <div class="prompt" id="p1">我是（工作），主要負責（做什麼）。
 我想用 AI 來（目標）。
@@ -81,8 +82,9 @@ footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacin
 </section>
 
 <section>
-<h2><span class="no">04</span>設定好了，再問一次</h2>
-<div class="hint">回到<b style="color:#fff">同一家</b>、開一個<b style="color:#fff">新的對話</b>，貼同一段，跟設定前的回答比一比。</div>
+<h2><span class="no">04</span>設定前、設定後：同一家問兩次</h2>
+<div class="hint"><b style="color:#fff">設定前</b>：先挑一家，貼下面這題，把回答存起來（記事本或傳到自己的 LINE）。<br>
+<b style="color:#fff">設定後</b>：回到<b style="color:#fff">同一家</b>，開一個<b style="color:#fff">新的對話</b>，貼同一題，比較兩次回答。</div>
 <div class="prompt" id="p2">我想開始用 AI 幫我的工作，給我三個建議。</div>
 <button class="copy" data-target="p2">複製</button>
 <div class="check">✓ 哪個建議變得更像是寫給你的？覺得差不多，就把名片寫得更具體再試一次。</div>
@@ -177,7 +179,7 @@ footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacin
 <section>
 <h2><span class="no">12</span>這週的小作業</h2>
 <ul>
-<li>三家都填好個人化（至少一家）。</li>
+<li>完成你最常用的一家；有需要再設定其他兩家。</li>
 <li>去看一次「AI 記得你什麼」，刪掉不對的。</li>
 <li>找到三家的訓練開關，決定要不要關。</li>
 </ul>
@@ -187,15 +189,19 @@ footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacin
 <footer>OathWoven × Sylas｜學員專屬提示詞小卡</footer>
 </div>
 <script>
+function selectText(el){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}}
+function fallback(t){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}}
 document.querySelectorAll('.copy').forEach(function(b){
   b.addEventListener('click',function(){
-    var t=document.getElementById(b.dataset.target).innerText;
-    var done=function(){b.textContent='已複製 ✓';b.classList.add('done');setTimeout(function(){b.textContent='複製';b.classList.remove('done');},1600);};
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done();});}
-    else{fallback(t);done();}
+    var el=document.getElementById(b.dataset.target),t=el.innerText;
+    var show=function(ok){
+      if(ok){b.textContent='已複製 ✓';b.classList.add('done');setTimeout(function(){b.textContent='複製';b.classList.remove('done');},1600);}
+      else{selectText(el);b.textContent='請選取文字手動複製';setTimeout(function(){b.textContent='複製';},3500);}
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){show(true);},function(){show(fallback(t));});}
+    else{show(fallback(t));}
   });
 });
-function fallback(t){try{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}catch(e){}}
 </script>
 </body>
 </html>

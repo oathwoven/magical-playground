@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>第 2 堂｜讓 AI 認識你</title>
+<style>
+:root{--bg:#0e0f12;--card:#16171c;--gold:#d4af6a;--gold2:#e9cf96;--orange:#e8823a;--text:#e6e9ee;--muted:#9aa0ab;--line:rgba(212,175,106,.25);--ok:#7fd1a0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;line-height:1.7;padding:32px 16px 48px;}
+.wrap{max-width:860px;margin:0 auto;}
+header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px;}
+.eyebrow{display:inline-block;color:var(--orange);border:1.5px solid rgba(232,130,58,.6);border-radius:4px;padding:4px 12px;font-weight:700;letter-spacing:.12em;font-size:14px;}
+h1{font-size:32px;margin-top:12px;color:#fff;}
+h1 span{color:var(--gold2);}
+.sub{color:var(--muted);margin-top:6px;font-size:15px;}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px;}
+h2{font-size:21px;color:#fff;display:flex;align-items:center;gap:10px;}
+h2 .no{font-family:Georgia,serif;color:var(--gold);font-size:24px;}
+.hint{color:var(--muted);font-size:14px;margin-top:4px;}
+.prompt{position:relative;margin-top:14px;background:#0b0c0f;border:1.5px solid rgba(212,175,106,.5);border-radius:10px;padding:16px 18px 16px 18px;font-size:18px;font-weight:700;color:#fff;white-space:pre-wrap;}
+.copy{margin-top:10px;background:var(--gold);color:#14100b;border:none;border-radius:8px;padding:8px 18px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;}
+.copy.done{background:var(--ok);}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;}
+th{color:var(--gold2);border-bottom:1.5px solid rgba(212,175,106,.5);padding:8px 6px;text-align:center;}
+th:first-child,td:first-child{text-align:left;}
+td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:center;}
+td:first-child{color:#fff;font-weight:700;}
+.y{color:var(--ok);font-weight:800;}.p{color:var(--orange);font-weight:800;}.x{color:#6b717c;}
+.path td{text-align:left;font-size:14px;}
+.path th{text-align:left;}
+.legend{color:var(--muted);font-size:13px;margin-top:8px;}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.pick div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;}
+.pick b{display:block;color:var(--gold2);margin-top:4px;}
+ul{margin-top:10px;padding-left:20px;}
+li{margin:6px 0;}
+.check{margin-top:12px;color:var(--gold2);font-weight:700;}
+footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacing:.08em;margin-top:28px;}
+@media (max-width:600px){.pick{grid-template-columns:1fr;}h1{font-size:26px;}table{font-size:13px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="eyebrow">第 2 堂｜學員專屬小卡</span>
+<h1>讓 AI <span>認識你</span></h1>
+<div class="sub">12/10（四）・按「複製」就能直接貼到 AI 裡・查核 2026/12/10</div>
+</header>
+
+<section>
+<h2><span class="no">01</span>你的 AI 名片（個人化範本）</h2>
+<div class="hint">把（　）換成你自己的內容。<b style="color:var(--orange)">最後一句不要刪</b>——它決定 AI 是鏡子，還是夥伴。</div>
+<div class="prompt" id="p1">我是（工作），主要負責（做什麼）。
+我想用 AI 來（目標）。
+回答時請用繁體中文，先講結論再條列重點；
+如果我的想法有問題，請直接告訴我。</div>
+<button class="copy" data-target="p1">複製</button>
+</section>
+
+<section>
+<h2><span class="no">02</span>名片貼在哪裡？</h2>
+<div class="hint">電腦網頁版的位置。改完之後，從「下一個新對話」開始生效。</div>
+<table class="path">
+<tr><th>AI</th><th>位置</th><th>可以順便設定</th></tr>
+<tr><td>ChatGPT</td><td>左下頭像 → 個人化 → 自訂指示「編輯」</td><td>暱稱、職業；基礎風格（專業、友善、坦率、怪癖、有效率、厭世）</td></tr>
+<tr><td>Gemini</td><td>左下設定與說明 → 個人化智慧服務 → 給 Gemini 的指令 →「新增」</td><td>可以分好幾條，一條一件事</td></tr>
+<tr><td>Claude</td><td>左下名字 → 設定 → 您的 Claude →「指示」</td><td>帳戶頁：Claude 該如何稱呼您、哪一項最符合您的工作</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="no">03</span>設定好了，再問一次</h2>
+<div class="hint">開一個<b style="color:#fff">新的對話</b>，貼同一段，跟上次的回答比一比。</div>
+<div class="prompt" id="p2">我想開始用 AI 幫我的工作，給我三個建議。</div>
+<button class="copy" data-target="p2">複製</button>
+<div class="check">✓ 比較三件事：內容有沒有更貼近你？說法有沒有變？它有沒有提醒你沒想到的事？</div>
+</section>
+
+<section>
+<h2><span class="no">04</span>個人化 vs 記憶</h2>
+<table>
+<tr><th></th><th>個人化（名片）</th><th>記憶（筆記）</th></tr>
+<tr><td>誰寫的</td><td>你自己寫</td><td>AI 從聊天裡自己記</td></tr>
+<tr><td>會不會變</td><td>你改了才會變</td><td>越記越多，也可能記錯</td></tr>
+<tr><td>你要做的事</td><td>寫清楚，偶爾更新</td><td class="p">定期去看，刪掉不對的</td></tr>
+</table>
+<table class="path" style="margin-top:18px">
+<tr><th>AI</th><th>記憶在哪裡</th></tr>
+<tr><td>ChatGPT</td><td>個人化 → 往下捲 →「啟用記憶」；「記憶摘要 → 管理」看它記了什麼</td></tr>
+<tr><td>Gemini</td><td>個人化智慧服務 →「個人化記憶」；任務設定 →「任務記憶」</td></tr>
+<tr><td>Claude</td><td>設定 → 您的 Claude → 記憶（可關掉「敏感主題」；「Claude 的記憶 → 開啟」可以看、改、刪）</td></tr>
+</table>
+<div class="legend">從別家搬過來：Claude（您的 Claude →「匯入」）、Gemini（選單 →「將個人化記憶匯入 Gemini」）。搬完記得檢查一遍。</div>
+</section>
+
+<section>
+<h2><span class="no">05</span>便當盒：什麼時候該換對話？</h2>
+<ul>
+<li>它忘了前面說過的事</li>
+<li>同一個錯一直犯</li>
+<li>你換了一個完全不同的主題</li>
+<li>回覆越來越慢，或系統提醒對話太長</li>
+</ul>
+<div class="check">✓ 小原則：一件事一個對話。換對話前，先做交接包 ↓</div>
+</section>
+
+<section>
+<h2><span class="no">06</span>交接包</h2>
+<div class="hint">① 在舊對話貼這段　② 複製它整理好的內容　③ 開新對話貼上，繼續做</div>
+<div class="prompt" id="p3">我們要換到新的對話繼續。請幫我整理一份交接包，包含：
+1. 這件事的目標
+2. 目前做到哪裡、已經決定的事
+3. 還沒解決的問題
+4. 我在意的風格和要求
+請寫成可以直接貼到新對話的格式。</div>
+<button class="copy" data-target="p3">複製</button>
+</section>
+
+<section>
+<h2><span class="no">07</span>別讓 AI 拿你的對話去訓練</h2>
+<div class="hint">關不關是你的選擇。工作上有客戶或公司資料，建議關掉。</div>
+<table class="path">
+<tr><th>AI</th><th>開關在哪裡</th></tr>
+<tr><td>ChatGPT</td><td>左下頭像 → 設定 → 資料控制 →「協助改善所有人的模型體驗」</td></tr>
+<tr><td>Gemini</td><td>左下設定與說明 → 最下面「Gemini 記錄」→「允許透過以下內容協助訓練生成式 AI 模型」</td></tr>
+<tr><td>Claude</td><td>左下名字 → 設定 → 隱私權 →「協助改善我們的 AI 模型」</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="no">08</span>無痕對話：三家不一樣</h2>
+<table class="path">
+<tr><th>AI</th><th>名稱</th><th>特點</th></tr>
+<tr><td>ChatGPT</td><td>暫存對話</td><td>不出現在紀錄裡，<span class="p">但仍會參考記憶和自訂指示</span></td></tr>
+<tr><td>Gemini</td><td>臨時對話</td><td>不出現在近期對話、不用於改良 AI，資料保留 72 小時</td></tr>
+<tr><td>Claude</td><td>無痕模式</td><td>不出現在歷史記錄與搜尋中，也不會用於訓練</td></tr>
+</table>
+<div class="legend">瀏覽器的無痕視窗 ≠ AI 的無痕對話。在瀏覽器無痕視窗登入 AI，AI 照樣會記。</div>
+</section>
+
+<section>
+<h2><span class="no">09</span>小技巧</h2>
+<ul>
+<li><b>Shift + Enter</b>：換行。只按 Enter 會直接送出。</li>
+<li><b>麥克風</b>：打字慢就用講的（Claude「口述輸入」、ChatGPT「聽寫」）。</li>
+<li><b>Gemini 快捷鍵</b>：按 Ctrl + / 看全部。</li>
+<li><b>用量</b>：Gemini「用量限制」、ChatGPT「使用情況」。Claude 免費版沒有油表，停下來是正常的，等額度恢復或先換一家。</li>
+<li><b>Claude 投入程度</b>：日常用「中」就好；越高越詳細，也越快用完額度。</li>
+<li><b>Claude 新外觀</b>：分批開放，看不到是正常的。左下名字可以切換新舊外觀。</li>
+<li><b>字太小</b>：ChatGPT 設定 → 外觀，可以調字體大小。</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="no">10</span>這週的小作業</h2>
+<ul>
+<li>三家都填好個人化（至少一家）。</li>
+<li>去看一次「AI 記得你什麼」，刪掉不對的。</li>
+<li>找到三家的訓練開關，決定要不要關。</li>
+</ul>
+<div class="check">✓ 下次 12/15（二）：跟 AI 一起想事情——命令式 vs 討論式</div>
+</section>
+
+<footer>OathWoven × Sylas｜學員專屬提示詞小卡</footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.target).innerText;
+    var done=function(){b.textContent='已複製 ✓';b.classList.add('done');setTimeout(function(){b.textContent='複製';b.classList.remove('done');},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done();});}
+    else{fallback(t);done();}
+  });
+});
+function fallback(t){try{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}catch(e){}}
+</script>
+</body>
+</html>

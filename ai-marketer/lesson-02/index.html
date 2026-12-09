@@ -60,8 +60,18 @@ footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacin
 </section>
 
 <section>
+<h2><span class="no">01-2</span>寫不出來？讓 AI 訪問你</h2>
+<div class="hint">貼到你最常用的那一家，照實回答 5 題，它會幫你整理好名片。</div>
+<div class="prompt" id="p0">我想寫一段給 AI 看的自我介紹，讓你以後更懂我。
+請一次只問我一個問題，總共問 5 題：我的工作、每週最花時間的事、我想用 AI 解決什麼、我喜歡的回答方式、我不喜歡的回答方式。
+問完後，幫我整理成 4 行以內的自我介紹。</div>
+<button class="copy" data-target="p0">複製</button>
+<div class="check">✓ 寫得越具體越好：「我是行政」→「我是行政，每週要整理三場會議的待辦、回覆廠商 Email」</div>
+</section>
+
+<section>
 <h2><span class="no">02</span>名片貼在哪裡？</h2>
-<div class="hint">電腦網頁版的位置。改完之後，從「下一個新對話」開始生效。</div>
+<div class="hint">電腦網頁版的位置。<b style="color:#fff">先完成你最常用的一家</b>，其他兩家回家再做。改完之後，從「下一個新對話」開始生效。</div>
 <table class="path">
 <tr><th>AI</th><th>位置</th><th>可以順便設定</th></tr>
 <tr><td>ChatGPT</td><td>左下頭像 → 個人化 → 自訂指示「編輯」</td><td>暱稱、職業；基礎風格（專業、友善、坦率、怪癖、有效率、厭世）</td></tr>
@@ -72,10 +82,10 @@ footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacin
 
 <section>
 <h2><span class="no">03</span>設定好了，再問一次</h2>
-<div class="hint">開一個<b style="color:#fff">新的對話</b>，貼同一段，跟上次的回答比一比。</div>
+<div class="hint">回到<b style="color:#fff">同一家</b>、開一個<b style="color:#fff">新的對話</b>，貼同一段，跟設定前的回答比一比。</div>
 <div class="prompt" id="p2">我想開始用 AI 幫我的工作，給我三個建議。</div>
 <button class="copy" data-target="p2">複製</button>
-<div class="check">✓ 比較三件事：內容有沒有更貼近你？說法有沒有變？它有沒有提醒你沒想到的事？</div>
+<div class="check">✓ 哪個建議變得更像是寫給你的？覺得差不多，就把名片寫得更具體再試一次。</div>
 </section>
 
 <section>
@@ -120,7 +130,7 @@ footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacin
 
 <section>
 <h2><span class="no">07</span>別讓 AI 拿你的對話去訓練</h2>
-<div class="hint">關不關是你的選擇。工作上有客戶或公司資料，建議關掉。</div>
+<div class="hint">關不關是你的選擇。工作上有客戶或公司資料，建議關掉。<b style="color:var(--orange)">關閉訓練不等於刪除紀錄，也不代表可以貼機密。</b></div>
 <table class="path">
 <tr><th>AI</th><th>開關在哪裡</th></tr>
 <tr><td>ChatGPT</td><td>左下頭像 → 設定 → 資料控制 →「協助改善所有人的模型體驗」</td></tr>
@@ -130,10 +140,10 @@ footer{text-align:center;color:rgba(212,175,106,.7);font-size:13px;letter-spacin
 </section>
 
 <section>
-<h2><span class="no">08</span>無痕對話：三家不一樣</h2>
+<h2><span class="no">08</span>無痕對話：不顯示在聊天紀錄</h2>
 <table class="path">
 <tr><th>AI</th><th>名稱</th><th>特點</th></tr>
-<tr><td>ChatGPT</td><td>暫存對話</td><td>不出現在紀錄裡，<span class="p">但仍會參考記憶和自訂指示</span></td></tr>
+<tr><td>ChatGPT</td><td>暫存對話</td><td>不顯示在聊天紀錄。若選擇個人化，<span class="p">可參考既有記憶和自訂指示</span>；暫存對話不會新增或更新記憶</td></tr>
 <tr><td>Gemini</td><td>臨時對話</td><td>不出現在近期對話、不用於改良 AI，資料保留 72 小時</td></tr>
 <tr><td>Claude</td><td>無痕模式</td><td>不出現在歷史記錄與搜尋中，也不會用於訓練</td></tr>
 </table>

@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="riso">
+  <title>AI 實戰小卡｜第 1–3 堂情境複習測驗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Semantic surfaces harmonized with Riso ink */
+      --positive: #156d42;
+      --on-positive: #ffffff;
+      --positive-container: #e3f5ea;
+      --error-container: #fdeaea;
+      --selected-container: #e5f2fa;
+      --warning: #a15207;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Archivo', sans-serif;
+      --font-body: 'Noto Sans TC', 'Work Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Space Mono', monospace;
+      --font-mono: 'Space Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --ink-rule: 1px solid var(--outline-variant);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pressed: 1px 1px 0 var(--primary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Focus */
+      --focus: var(--primary);
+      --focus-ring: 0 0 0 3px var(--primary-container), 0 0 0 5px var(--outline);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.96rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--ink-border);
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      line-height: 1.3;
+    }
+
+    .stamp--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    .stamp--neutral {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+    }
+
+    .mono-code {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .misregister {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+    }
+
+    .lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--subhead-size);
+    }
+
+    /* Status & Step Progress Bar */
+    .status-strip {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .status-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .status-counters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .counter-num {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .step-btn {
+      min-height: 44px;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      padding: var(--space-xs);
+    }
+
+    .step-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    .step-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .step-btn.is-current {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .step-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .step-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .step-btn.is-current.is-correct,
+    .step-btn.is-current.is-wrong {
+      box-shadow: var(--offset-sm);
+    }
+
+    /* Ink block card */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: cardSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .ink-block--blue {
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block--yellow {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    @keyframes cardSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Question card header */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--ink-rule);
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-source-note {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .q-index-label {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scenario box */
+    .scenario-box {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .scenario-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .scenario-text {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .q-prompt {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--on-surface);
+      max-width: 62ch;
+    }
+
+    /* Options list */
+    .options-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--selected-container);
+      box-shadow: var(--offset-sm);
+      transform: translate(-1px, -1px);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: var(--offset-sm-pressed);
+    }
+
+    .option-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .option-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--label-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Option states after answering */
+    .option-btn.is-correct-answer {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: none;
+    }
+    .option-btn.is-correct-answer .option-key {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .option-btn.is-correct-answer .option-status {
+      color: var(--positive);
+    }
+
+    .option-btn.is-wrong-picked {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: none;
+    }
+    .option-btn.is-wrong-picked .option-key {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .option-btn.is-wrong-picked .option-status {
+      color: var(--error);
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.62;
+    }
+
+    /* Immediate explanation panel */
+    .feedback-panel {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      animation: cardSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-banner {
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+      border-bottom: var(--ink-border);
+    }
+
+    .feedback-banner--correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .feedback-banner--wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .feedback-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--subhead-size);
+    }
+
+    .feedback-body {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .feedback-explain {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .takeaway-strip {
+      background: var(--surface-container-high);
+      border-left: 4px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    .takeaway-strip strong {
+      color: var(--tertiary);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Riso primary: pink fill with navy text and blue offset */
+    .btn--primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn--primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: var(--offset-sm-pressed);
+    }
+
+    .btn--primary:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    /* Riso secondary: yellow fill or white paper */
+    .btn--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn--yellow:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: var(--offset-sm-pressed);
+    }
+
+    .btn--ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn--ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn--sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    .btn--armed {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .kbd-hint {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Summary View */
+    .summary-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: cardSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .score-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .score-figure-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .score-big {
+      font-family: var(--font-headline);
+      font-size: clamp(2.75rem, 2rem + 2.5vw, 3.75rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    .score-sub {
+      margin: 0;
+      font-weight: 700;
+      color: var(--tertiary);
+      font-size: var(--subhead-size);
+    }
+
+    .score-comment {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+    }
+
+    .score-matrix {
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .matrix-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .matrix-cell {
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-xs);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .matrix-cell--ok {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .matrix-cell--bad {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Lesson breakdown grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .lesson-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .lesson-card:nth-child(even) {
+      background: var(--surface-container-high);
+    }
+
+    .lesson-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .lesson-stat {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Review list */
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .review-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .filter-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .review-item {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .review-item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .review-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1.5px solid currentColor;
+    }
+
+    .review-badge--ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .review-badge--bad {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .review-q-text {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .review-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    .review-explain {
+      margin: 0;
+      padding-top: var(--space-sm);
+      border-top: var(--ink-rule);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .empty-review {
+      background: var(--positive-container);
+      border: var(--ink-border);
+      border-color: var(--positive);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .ink-block {
+        padding: var(--space-md);
+        box-shadow: var(--offset-sm);
+      }
+      .score-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .step-track {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .btn-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="stamp">第 1–3 堂課後複習 · <span class="mono-code">8 SCENARIOS</span></span>
+        <span class="stamp stamp--neutral">單題作答 · 即時解析</span>
+      </div>
+      <h1 class="misregister">AI 實戰小卡複習測驗</h1>
+      <p class="lede">
+        依照《認識你的 AI 夥伴》、《讓 AI 認識你》與《把需求說清楚》三堂課學員小卡設計的 8 道情境選擇題。每次一題，作答後立即顯示正確答案與小卡解析。
+      </p>
+    </header>
+
+    <!-- Progress & Status Strip -->
+    <section class="status-strip" aria-label="作答進度與即時分數">
+      <div class="status-meta">
+        <div class="status-counters">
+          <span class="counter-pill">目前進度：<span id="progress-text" class="counter-num">1 / 8</span></span>
+          <span class="counter-pill">已作答：<span id="answered-text" class="counter-num">0 / 8</span></span>
+          <span class="counter-pill">答對題數：<span id="score-text" class="counter-num">0</span></span>
+        </div>
+        <button type="button" id="reset-btn" class="btn btn--ghost btn--sm" onclick="handleInlineReset(this)">
+          重新測驗
+        </button>
+      </div>
+      <div id="step-track" class="step-track" role="navigation" aria-label="題目快速切換"></div>
+    </section>
+
+    <!-- Single-Question View -->
+    <section id="quiz-view" aria-live="polite">
+      <article id="question-card" class="ink-block">
+        <div class="q-header">
+          <div class="q-tags">
+            <span id="q-lesson-badge" class="stamp">第 1 堂</span>
+            <span id="q-source-ref" class="q-source-note">對應小卡：01</span>
+          </div>
+          <span id="q-counter" class="q-index-label mono-code">Q01 / 08</span>
+        </div>
+
+        <div class="scenario-box">
+          <span class="scenario-label">情境狀況</span>
+          <p id="q-scenario" class="scenario-text"></p>
+        </div>
+
+        <h2 id="q-prompt" class="q-prompt"></h2>
+
+        <div id="options-list" class="options-list" role="radiogroup" aria-label="作答選項"></div>
+
+        <!-- Feedback & Explanation (shown after answering) -->
+        <div id="feedback-panel" class="feedback-panel is-hidden">
+          <div id="feedback-banner" class="feedback-banner">
+            <span id="feedback-title" class="feedback-title"></span>
+            <span id="feedback-answer-tag" class="mono-code"></span>
+          </div>
+          <div class="feedback-body">
+            <p id="feedback-explain" class="feedback-explain"></p>
+            <div class="takeaway-strip">
+              <strong>小卡重點備忘：</strong><span id="feedback-takeaway"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <p class="kbd-hint">小技巧：可直接按鍵盤 A–D 作答，按 Enter 換下一題</p>
+          <div class="btn-group">
+            <button type="button" id="prev-btn" class="btn btn--ghost" onclick="goToPrev()">← 上一題</button>
+            <button type="button" id="summary-jump-btn" class="btn btn--yellow is-hidden" onclick="openSummary()">查看總分報告</button>
+            <button type="button" id="next-btn" class="btn btn--primary" onclick="goToNext()">下一題 →</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Final Score Summary View -->
+    <section id="summary-view" class="summary-stack is-hidden" aria-live="polite">
+      <article class="ink-block ink-block--blue">
+        <div class="q-header">
+          <span class="stamp stamp--yellow">測驗完成 · <span class="mono-code">FINAL SCORE</span></span>
+          <span id="mastery-tag" class="q-source-note"></span>
+        </div>
+
+        <div class="score-hero">
+          <div class="score-figure-wrap">
+            <p id="final-score-big" class="score-big">0 分</p>
+            <p id="final-score-sub" class="score-sub">共 8 題情境題，答對 0 題</p>
+            <p id="final-score-comment" class="score-comment"></p>
+          </div>
+          <div class="score-matrix">
+            <span class="matrix-label">8 題作答總覽（點選可回看單題）</span>
+            <div id="matrix-grid" class="matrix-grid"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <div class="btn-group">
+            <button type="button" class="btn btn--primary" onclick="restartQuiz()">重新開始測驗（8 題）</button>
+            <button type="button" class="btn btn--ghost" onclick="reviewFromQuestion(0)">回到第 1 題卡片</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Per-Lesson Breakdown -->
+      <div id="lesson-breakdown" class="card-grid"></div>
+
+      <!-- Detailed Question Review -->
+      <article class="ink-block">
+        <div class="review-header">
+          <h2 class="review-title">逐題答案與解析回顧</h2>
+          <div class="filter-tabs" role="tablist" aria-label="篩選回顧題目">
+            <button type="button" id="filter-all-btn" class="filter-btn is-active" onclick="setReviewFilter('all')">全部 8 題</button>
+            <button type="button" id="filter-wrong-btn" class="filter-btn" onclick="setReviewFilter('wrong')">只看答錯題目</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </article>
+    </section>
+
+    <footer class="source-footer">
+      <span>出題依據：第 1 堂〈認識你的 AI 夥伴〉、第 2 堂〈讓 AI 認識你〉、第 3 堂〈把需求說清楚〉學員專屬小卡</span>
+      <span class="mono-code">12/08 – 12/15 REVIEW</span>
+    </footer>
+  </main>
+
+  
+  <script>
+    const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+
+    const LESSONS = [
+      { id: 1, title: `第 1 堂｜認識你的 AI 夥伴` },
+      { id: 2, title: `第 2 堂｜讓 AI 認識你` },
+      { id: 3, title: `第 3 堂｜把需求說清楚` }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        lessonId: 1,
+        lessonName: `第 1 堂｜認識你的 AI 夥伴`,
+        cardRef: `對應小卡：03 三家網址 ＆ 05–06 功能與付費選擇`,
+        scenario: `小美是自由接案的文字企劃，平常需要撰寫長篇企劃案、整理網頁型簡報，但也常在發想階段請 AI 直接幫她「畫圖」產出配圖。她想先集中練習並考慮只付費訂閱一家 AI。`,
+        prompt: `根據第 1 堂小卡的整理，下列哪一個工具判斷最正確？`,
+        options: [
+          `先選 Claude，因為它很會寫長文也很會做簡報網頁，而且三家都能直接畫圖。`,
+          `先選 Gemini，因為只有 Gemini 能「做東西（文件、網頁）」並使用深度研究。`,
+          `Claude 很擅長寫長文與做網頁，但它「不能畫圖」；若什麼都想做一點又常畫圖，可先試 ChatGPT。`,
+          `只要覺得免費版好用，第一天就該三家全部升級付費，才不會影響學習效果。`
+        ],
+        correctIndex: 2,
+        explanation: `第 1 堂小卡指出：Claude「很會寫、很會做東西（文件、網頁），但不能畫圖」（功能地圖的畫圖欄為 —）。三家免費版其實都能搜尋與做文件／網頁；若常畫圖、喜歡語音或什麼都想做一點可先試 ChatGPT，每天重度用 Gmail／雲端硬碟則先試 Gemini。還不確定時建議先用三家免費版各試一個月，等到「開始被額度擋住，而且覺得好可惜」時再付費。`,
+        takeaway: `Claude 不能畫圖；不確定要付哪一家時，先三家免費版各用一個月，被額度擋住覺得「好可惜」再付費。`
+      },
+      {
+        id: 2,
+        lessonId: 1,
+        lessonName: `第 1 堂｜認識你的 AI 夥伴`,
+        cardRef: `對應小卡：07 AI 安全三守則（搭配第 2 堂 08）`,
+        scenario: `阿傑想請 AI 潤飾一封回覆重要客戶的專案信件，草稿中有客戶真實姓名、手機號碼與公司內部報價單，他也想在對話中請 AI 生成活動海報圖片拿來做商業宣傳。`,
+        prompt: `貼進對話框之前與使用產出時，依照「AI 安全三守則」他應該怎麼做？`,
+        options: [
+          `先把真實姓名換成「客戶 A」並拿掉手機與機密報價；重要資訊自己查證，AI 生成圖片商用前先確認版權授權。`,
+          `只要在設定裡把「協助改善模型訓練」開關關掉，就能直接貼入完整個資與公司報價單。`,
+          `只要打開 AI 的「搜尋」功能，產出的數據與圖片就會百分之百正確且可直接商用。`,
+          `為了讓語氣最精準，先把真實姓名和報價完整貼上，送出後再把對話刪掉就安全了。`
+        ],
+        correctIndex: 0,
+        explanation: `「AI 安全三守則」包含：① 不貼個資和機密，真的要處理時先把名字換成「客戶 A」再貼；② AI 會說錯，打開搜尋、請它附出處，重要的事自己確認；③ 注意版權，AI 生成的圖和影片商用前先確認授權。第 2 堂也特別提醒：「關閉訓練不等於刪除紀錄，也不代表可以貼機密。」`,
+        takeaway: `安全三守則：不貼個資機密（先換成「客戶 A」）、AI 會說錯要自行確認、商用圖影先查授權。`
+      },
+      {
+        id: 3,
+        lessonId: 2,
+        lessonName: `第 2 堂｜讓 AI 認識你`,
+        cardRef: `對應小卡：01 你的 AI 名片 ＆ 03–04 設定前後比較`,
+        scenario: `怡君照著第 2 堂小卡在「個人化指示」貼好自己的工作與目標（但刪掉了範本最後一句「如果我的想法有問題，請直接告訴我」）。儲存後她立刻回到「原本設定前問過問題的同一個舊對話」再問一次，發現 AI 回答風格沒變，而且只會順著她的話附和。`,
+        prompt: `她漏掉了哪兩個關鍵細節？`,
+        options: [
+          `必須先升級付費版，免費版的個人化指示才會開始運作。`,
+          `修改名片後要「開一個新的對話」才會生效；且最後一句「如果我的想法有問題，請直接告訴我」不要刪，它決定 AI 是鏡子還是夥伴。`,
+          `一定要先讓 AI 訪問 5 題整理成名片才有效，自己手寫的個人化範本不會套用。`,
+          `因為沒有把瀏覽器重新安裝，且沒有將 ChatGPT 字體調大。`
+        ],
+        correctIndex: 1,
+        explanation: `第 2 堂第 03 節提醒：改完個人化指示後，要從「下一個新對話」開始生效，在舊對話裡繼續問不會即時套用（第 04 節設定前、設定後比較也是開新對話實測）。此外，第 01 節強調名片最後一句「如果我的想法有問題，請直接告訴我」不要刪，這句話決定 AI 只會當順從你的「鏡子」，還是能給建議的「夥伴」。`,
+        takeaway: `個人化名片改完從「下一個新對話」生效；最後一句「如果我的想法有問題，請直接告訴我」千萬別刪。`
+      },
+      {
+        id: 4,
+        lessonId: 2,
+        lessonName: `第 2 堂｜讓 AI 認識你`,
+        cardRef: `對應小卡：06 便當盒 ＆ 07 交接包`,
+        scenario: `建宏在同一個對話裡和 AI 討論活動企劃已經聊了快一小時，中途又插問了報帳流程與粉專文案。現在 AI 開始忘記一開始講好的活動預算，同一個排版錯誤提醒了三次還是一直犯。`,
+        prompt: `依照「便當盒原則」，建宏現在最有效率的做法是什麼？`,
+        options: [
+          `留在同一個對話框，用驚嘆號和全大寫重貼一次預算規定，強迫 AI 記住。`,
+          `直接把舊對話刪除，自己從頭憑記憶重打這一個小時討論過的所有條件。`,
+          `在舊對話貼「交接包」指令請它整理目標、進度、未解問題與風格要求，複製後「開一個新對話」貼上繼續做。`,
+          `立刻更換另一家 AI 重新開始，因為原本這家的記憶功能已經損壞。`
+        ],
+        correctIndex: 2,
+        explanation: `便當盒原則強調「一件事一個對話」。當 AI 忘了前面說過的事、同一個錯一直犯、你換了完全不同主題，或回覆變慢／系統提醒對話太長時，就該換對話！換對話前先做「交接包」：① 在舊對話貼交接包指令 → ② 複製 AI 整理好的目標、進度與要求 → ③ 開新對話貼上繼續，就能保留脈絡又不卡住。`,
+        takeaway: `一件事一個對話；忘前事或一直犯錯時，先請 AI 整理「交接包」，再開新對話貼上繼續。`
+      },
+      {
+        id: 5,
+        lessonId: 2,
+        lessonName: `第 2 堂｜讓 AI 認識你`,
+        cardRef: `對應小卡：09 無痕對話 ＆ 10 小技巧`,
+        scenario: `為了不讓一筆私人查詢出現在 AI 的歷史聊天紀錄裡，志明打開了電腦瀏覽器（Chrome）的「無痕視窗」，並在裡面登入自己的 AI 帳號開始提問。`,
+        prompt: `這樣做真的能讓 AI「不留聊天紀錄、不更新記憶」嗎？`,
+        options: [
+          `可以，只要開瀏覽器的無痕視窗，所有網頁版 AI 都不會保留歷史紀錄。`,
+          `可以，而且瀏覽器無痕視窗會自動關閉模型訓練，也不會扣免費額度。`,
+          `不行！瀏覽器的無痕視窗不等於 AI 的無痕對話；只要登入帳號，AI 照樣會記。要改用 AI 內建的「暫存對話／臨時對話／無痕模式」。`,
+          `不行，除非打字時都改按 Shift + Enter 送出訊息，系統才不會記錄。`
+        ],
+        correctIndex: 2,
+        explanation: `第 2 堂第 09 節特別警告：「瀏覽器的無痕視窗 ≠ AI 的無痕對話。在瀏覽器無痕視窗登入 AI，AI 照樣會記。」若不想出現在歷史紀錄，要使用各家內建的無痕功能：ChatGPT「暫存對話」、Gemini「臨時對話」（保留 72 小時、不用於改良 AI）、Claude「無痕模式」。至於 Shift + Enter 只是輸入框換行快捷鍵，與隱私無關。`,
+        takeaway: `瀏覽器無痕視窗登入 AI 照樣會記；要用 AI 內建的暫存／臨時／無痕對話才不留紀錄。`
+      },
+      {
+        id: 6,
+        lessonId: 3,
+        lessonName: `第 3 堂｜把需求說清楚`,
+        cardRef: `對應小卡：01 四格需求卡 ＆ 03 三個技巧（提供範例）`,
+        scenario: `行銷助理佩珊想寫一封「春季新品發表會」邀請信，手邊有一份去年「秋季感恩茶會」的舊範本（裡面寫著去年 10 月日期與 85 折優惠）。她很喜歡那份範本的親切語氣，但不希望舊活動的日期與折扣混進今年的新信裡。`,
+        prompt: `結合第 3 堂「提供範例」與「四格需求卡」的技巧，她該怎麼寫提示詞？`,
+        options: [
+          `直接貼上去年範本請 AI「照著寫今年春季新品邀請信」，不必多做限制，AI 會自己分辨。`,
+          `寫明：「參考下方範例的語氣，依新資料寫三個版本，不要沿用範例裡的舊資訊；原文沒有的資訊標成『待確認』，不要自行填寫。」`,
+          `把去年範本完全刪掉不要給 AI 看，因為只要提供範例，AI 一定會抄錯舊日期。`,
+          `請 AI 先自行幫今年活動編一組新優惠與報名連結，寫完再回頭對照修改。`
+        ],
+        correctIndex: 1,
+        explanation: `第 3 堂第 03 節口訣是「範例給風格，資料給事實」，提供範例時要明確指示「不要沿用範例裡的舊資訊」。同時配合四格需求卡「檢查」欄的設定：「原文沒有的資訊標成『待確認』，不要自行填寫」，才能既保留親切語氣，又避免 AI 擅自捏造或沿用錯誤資料。`,
+        takeaway: `範例給風格，資料給事實；一定要提醒不要沿用舊資訊，缺的資料標成「待確認」。`
+      },
+      {
+        id: 7,
+        lessonId: 3,
+        lessonName: `第 3 堂｜把需求說清楚`,
+        cardRef: `對應小卡：05 第一步用哪一招 ＆ 07–08 招`,
+        scenario: `週五下班前，主管臨時交辦一項「下週部門年度工作坊」的籌備任務。小華腦中完全還沒想清楚方向，而且今晚只剩下 30 分鐘可以動手準備。`,
+        prompt: `依照第 3 堂「第一步，用哪一招？」的對照表，小華最適合怎麼向 AI 開場？`,
+        options: [
+          `直接命令 AI：「幫我產出一份完整的部門年度工作坊企劃書，包含流程、預算、講師名單與場地清單。」`,
+          `直接把過去三年的活動照片丟給 AI，請它立刻生出 10 頁正式簡報。`,
+          `使用第 2 招或加碼拆步法：請 AI「先問我兩個會影響決定的問題，先不要排」，或限定「今晚只有 30 分鐘，請拆成最多五步與完成標準」。`,
+          `同時打開三家 AI，各自貼上「我不知道怎麼辦，幫我規劃工作坊」看誰猜得準。`
+        ],
+        correctIndex: 2,
+        explanation: `第 3 堂第 05 節依不同狀況給了明確起手式：「還沒想清楚」用第 2 招，讓 AI 先問你「兩個會影響決定的問題，先不要排」；「事情太大」用加碼拆步法，限定今晚只有 30 分鐘，請 AI 拆成最多五步、列出預估時間與完成標準（包含檢查與緩衝），時間不夠就先縮小範圍，先完成今天的一步。`,
+        takeaway: `還沒想清楚先讓 AI 問 2 題；事情太大先限定時間、拆成最多 5 步，只做今天能完成的一步。`
+      },
+      {
+        id: 8,
+        lessonId: 3,
+        lessonName: `第 3 堂｜把需求說清楚`,
+        cardRef: `對應小卡：11 第 5 招救初稿 ＆ 12 實戰（賣二手相機）`,
+        scenario: `阿強在二手社團賣相機，提供給 AI 的原始資料只寫：「數位相機一台、買來幾乎沒用過、附原廠盒與充電線、售價 12,000 元、高雄面交」。結果 AI 寫出的上架文出現了「九成九新，功能完全正常、無任何刮傷，保固內歡迎搶購！」`,
+        prompt: `阿強檢查這份初稿時，依照第 3 堂小卡原則，哪一項處理最正確？`,
+        options: [
+          `「買來幾乎沒用過」在生活上就等於「功能完全正常、無刮傷」，直接照發即可。`,
+          `只要加上「請縮成 150 字內並自行檢查一次」，AI 檢查過就不會再有錯誤，可以直接貼出。`,
+          `「幾乎沒用過」不等於「功能完全正常」或「保固內」；應請 AI 逐句對照原始資料，將沒說的成色、功能與保固刪掉或標「待確認」，修正後自己還要再回原文對一次。`,
+          `不用管規格與功能描述，只要把「高雄面交」改成「全台免運」就夠親切了。`
+        ],
+        correctIndex: 2,
+        explanation: `第 3 堂第 12 節實戰特別點出：「『幾乎沒用過』不等於『功能完全正常』。」AI 常會善意幫你補齊沒依據的承諾，造成後續交易糾紛。使用第 5 招救初稿時，要把原文沒說的規格、成色、功能、保固刪掉或標成「待確認」，列出改了哪些地方；而且第 11 節提醒：「AI 的自我檢查也可能出錯，最後一定要自己回原文對一次。」`,
+        takeaway: `「幾乎沒用過」不等於「功能正常」；AI 自檢也會出錯，發佈前一定要自己回原文對一次。`
+      }
+    ];
+
+    const state = {
+      currentIndex: 0,
+      answers: [null, null, null, null, null, null, null, null],
+      view: 'quiz',
+      reviewFilter: 'all'
+    };
+
+    function getCorrectCount() {
+      let count = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (state.answers[i] === QUESTIONS[i].correctIndex) {
+          count++;
+        }
+      }
+      return count;
+    }
+
+    function getAnsweredCount() {
+      let count = 0;
+      for (let i = 0; i < state.answers.length; i++) {
+        if (state.answers[i] !== null) {
+          count++;
+        }
+      }
+      return count;
+    }
+
+    function allAnswered() {
+      return getAnsweredCount() === QUESTIONS.length;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            currentIndex: state.currentIndex,
+            answers: state.answers,
+            view: state.view,
+            reviewFilter: state.reviewFilter
+          });
+        } catch (err) {
+          // Ignore transient host storage issues
+        }
+      }
+    }
+
+    function sanitizeLoadedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.currentIndex === 'number' && saved.currentIndex >= 0 && saved.currentIndex < QUESTIONS.length) {
+        state.currentIndex = saved.currentIndex;
+      }
+      if (Array.isArray(saved.answers) && saved.answers.length === QUESTIONS.length) {
+        state.answers = saved.answers.map(function (val) {
+          return (typeof val === 'number' && val >= 0 && val <= 3) ? val : null;
+        });
+      }
+      if (saved.view === 'summary' && allAnswered()) {
+        state.view = 'summary';
+      } else {
+        state.view = 'quiz';
+      }
+      if (saved.reviewFilter === 'wrong' || saved.reviewFilter === 'all') {
+        state.reviewFilter = saved.reviewFilter;
+      }
+    }
+
+    function clearInlineResetArm() {
+      const btn = document.getElementById('reset-btn');
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.classList.remove('btn--armed');
+        btn.textContent = '重新測驗';
+      }
+    }
+
+    function handleInlineReset(btn) {
+      if (!btn) return;
+      if (getAnsweredCount() === 0 && state.currentIndex === 0 && state.view === 'quiz') {
+        return;
+      }
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn--armed');
+        btn.textContent = '再按一次確認重測';
+        return;
+      }
+      restartQuiz();
+    }
+
+    function restartQuiz() {
+      state.currentIndex = 0;
+      state.answers = [null, null, null, null, null, null, null, null];
+      state.view = 'quiz';
+      state.reviewFilter = 'all';
+      clearInlineResetArm();
+      persistState();
+      render();
+    }
+
+    function selectOption(optionIndex) {
+      if (state.answers[state.currentIndex] !== null) return;
+      if (optionIndex < 0 || optionIndex > 3) return;
+      state.answers[state.currentIndex] = optionIndex;
+      clearInlineResetArm();
+      persistState();
+      render();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      // Allow jumping to any already-answered question, or the next unanswered one
+      const maxReachable = getFirstUnansweredIndex();
+      if (idx > maxReachable && !allAnswered()) return;
+      state.currentIndex = idx;
+      state.view = 'quiz';
+      clearInlineResetArm();
+      persistState();
+      render();
+    }
+
+    function getFirstUnansweredIndex() {
+      for (let i = 0; i < state.answers.length; i++) {
+        if (state.answers[i] === null) return i;
+      }
+      return QUESTIONS.length - 1;
+    }
+
+    function goToPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        clearInlineResetArm();
+        persistState();
+        render();
+      }
+    }
+
+    function goToNext() {
+      if (state.answers[state.currentIndex] === null) return;
+      clearInlineResetArm();
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        persistState();
+        render();
+      } else {
+        openSummary();
+      }
+    }
+
+    function openSummary() {
+      if (!allAnswered()) return;
+      state.view = 'summary';
+      clearInlineResetArm();
+      persistState();
+      render();
+    }
+
+    function reviewFromQuestion(idx) {
+      state.currentIndex = idx;
+      state.view = 'quiz';
+      clearInlineResetArm();
+      persistState();
+      render();
+    }
+
+    function setReviewFilter(mode) {
+      state.reviewFilter = (mode === 'wrong') ? 'wrong' : 'all';
+      persistState();
+      renderSummary();
+    }
+
+    function renderStatusStrip() {
+      const progressEl = document.getElementById('progress-text');
+      const answeredEl = document.getElementById('answered-text');
+      const scoreEl = document.getElementById('score-text');
+      const trackEl = document.getElementById('step-track');
+
+      const answeredCount = getAnsweredCount();
+      const correctCount = getCorrectCount();
+
+      if (progressEl) {
+        progressEl.textContent = (state.view === 'summary') ? `完成 8 / 8` : `${state.currentIndex + 1} / ${QUESTIONS.length}`;
+      }
+      if (answeredEl) {
+        answeredEl.textContent = `${answeredCount} / ${QUESTIONS.length}`;
+      }
+      if (scoreEl) {
+        scoreEl.textContent = String(correctCount);
+      }
+
+      if (!trackEl) return;
+      trackEl.innerHTML = '';
+      const maxReachable = getFirstUnansweredIndex();
+
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'step-btn';
+        const ans = state.answers[i];
+        const isCurrent = (state.view === 'quiz' && state.currentIndex === i);
+        const canVisit = allAnswered() || i <= maxReachable;
+
+        if (isCurrent) btn.classList.add('is-current');
+        if (ans !== null) {
+          if (ans === QUESTIONS[i].correctIndex) {
+            btn.classList.add('is-correct');
+          } else {
+            btn.classList.add('is-wrong');
+          }
+        }
+        btn.disabled = !canVisit;
+        btn.setAttribute('aria-label', `前往第 ${i + 1} 題`);
+
+        let mark = '';
+        if (ans !== null) {
+          mark = (ans === QUESTIONS[i].correctIndex) ? ' ✓' : ' ✕';
+        }
+        btn.textContent = `${String(i + 1).padStart(2, '0')}${mark}`;
+        btn.onclick = function () {
+          goToQuestion(i);
+        };
+        trackEl.appendChild(btn);
+      }
+    }
+
+    function renderQuiz() {
+      const q = QUESTIONS[state.currentIndex];
+      const chosen = state.answers[state.currentIndex];
+      const isAnswered = chosen !== null;
+
+      const cardEl = document.getElementById('question-card');
+      const lessonBadgeEl = document.getElementById('q-lesson-badge');
+      const sourceRefEl = document.getElementById('q-source-ref');
+      const counterEl = document.getElementById('q-counter');
+      const scenarioEl = document.getElementById('q-scenario');
+      const promptEl = document.getElementById('q-prompt');
+      const optionsEl = document.getElementById('options-list');
+      const feedbackPanel = document.getElementById('feedback-panel');
+      const feedbackBanner = document.getElementById('feedback-banner');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackTag = document.getElementById('feedback-answer-tag');
+      const feedbackExplain = document.getElementById('feedback-explain');
+      const feedbackTakeaway = document.getElementById('feedback-takeaway');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const summaryJumpBtn = document.getElementById('summary-jump-btn');
+
+      if (cardEl) {
+        if (state.currentIndex % 2 === 1) {
+          cardEl.classList.add('ink-block--blue');
+        } else {
+          cardEl.classList.remove('ink-block--blue');
+        }
+      }
+
+      if (lessonBadgeEl) lessonBadgeEl.textContent = q.lessonName;
+      if (sourceRefEl) sourceRefEl.textContent = q.cardRef;
+      if (counterEl) counterEl.textContent = `Q0${state.currentIndex + 1} / 0${QUESTIONS.length}`;
+      if (scenarioEl) scenarioEl.textContent = q.scenario;
+      if (promptEl) promptEl.textContent = q.prompt;
+
+      if (optionsEl) {
+        optionsEl.innerHTML = '';
+        for (let i = 0; i < q.options.length; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.disabled = isAnswered;
+
+          if (isAnswered) {
+            if (i === q.correctIndex) {
+              btn.classList.add('is-correct-answer');
+            } else if (i === chosen) {
+              btn.classList.add('is-wrong-picked');
+            } else {
+              btn.classList.add('is-dimmed');
+            }
+          }
+
+          const keySpan = document.createElement('span');
+          keySpan.className = 'option-key';
+          keySpan.textContent = OPTION_KEYS[i];
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'option-text';
+          textSpan.textContent = q.options[i];
+
+          const statusSpan = document.createElement('span');
+          statusSpan.className = 'option-status';
+          if (isAnswered) {
+            if (i === q.correctIndex) {
+              statusSpan.textContent = '✓ 正確答案';
+            } else if (i === chosen) {
+              statusSpan.textContent = '✕ 你的選擇';
+            }
+          }
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+          btn.appendChild(statusSpan);
+
+          btn.onclick = function () {
+            selectOption(i);
+          };
+          optionsEl.appendChild(btn);
+        }
+      }
+
+      if (feedbackPanel) {
+        if (isAnswered) {
+          feedbackPanel.classList.remove('is-hidden');
+          const isCorrect = (chosen === q.correctIndex);
+          if (feedbackBanner) {
+            feedbackBanner.className = 'feedback-banner ' + (isCorrect ? 'feedback-banner--correct' : 'feedback-banner--wrong');
+          }
+          if (feedbackTitle) {
+            feedbackTitle.textContent = isCorrect
+              ? '答對了！觀念很精準'
+              : `差一點！正確答案是 ${OPTION_KEYS[q.correctIndex]}`;
+          }
+          if (feedbackTag) {
+            feedbackTag.textContent = `ANS: ${OPTION_KEYS[q.correctIndex]}`;
+          }
+          if (feedbackExplain) {
+            feedbackExplain.textContent = q.explanation;
+          }
+          if (feedbackTakeaway) {
+            feedbackTakeaway.textContent = q.takeaway;
+          }
+        } else {
+          feedbackPanel.classList.add('is-hidden');
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.disabled = (state.currentIndex === 0);
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !isAnswered;
+        if (state.currentIndex === QUESTIONS.length - 1) {
+          nextBtn.textContent = '查看總分與解析報告 →';
+        } else {
+          nextBtn.textContent = `下一題（第 ${state.currentIndex + 2} 題）→`;
+        }
+      }
+
+      if (summaryJumpBtn) {
+        if (allAnswered()) {
+          summaryJumpBtn.classList.remove('is-hidden');
+        } else {
+          summaryJumpBtn.classList.add('is-hidden');
+        }
+      }
+    }
+
+    function getMasteryInfo(correct) {
+      if (correct === 8) {
+        return {
+          tag: '滿分通關｜AI 實戰大師',
+          comment: '三堂課的核心觀念完全打通！你已經掌握挑對工具、寫好 AI 名片與交接包，以及用四格需求卡和嚴格核對避免 AI 胡說八道的實戰心法。'
+        };
+      }
+      if (correct >= 6) {
+        return {
+          tag: '表現優秀｜觀念很扎實',
+          comment: '大部分情境都能做出正確判斷！建議點開下方答錯的題目，把對應的那一張小卡重點再看一次，實戰時會更順手。'
+        };
+      }
+      if (correct >= 4) {
+        return {
+          tag: '穩步前進｜建議複習錯題',
+          comment: '你已經抓到一半以上的大方向，但在部分細節（例如無痕視窗迷思、名片生效時機或 AI 擅自補資料）容易踩雷。下方解析能幫你快速補齊！'
+        };
+      }
+      return {
+        tag: '暖身起跑｜重新翻閱小卡再戰',
+        comment: '沒關係！測驗正是幫我們找出盲點的最佳工具。建議閱讀下方每一題的小卡備忘後，再按一次「重新開始測驗」挑戰滿分。'
+      };
+    }
+
+    function renderSummary() {
+      const correctCount = getCorrectCount();
+      const score100 = Math.round((correctCount / QUESTIONS.length) * 100);
+      const mastery = getMasteryInfo(correctCount);
+
+      const bigEl = document.getElementById('final-score-big');
+      const subEl = document.getElementById('final-score-sub');
+      const commentEl = document.getElementById('final-score-comment');
+      const masteryTagEl = document.getElementById('mastery-tag');
+      const matrixEl = document.getElementById('matrix-grid');
+      const breakdownEl = document.getElementById('lesson-breakdown');
+      const reviewListEl = document.getElementById('review-list');
+      const filterAllBtn = document.getElementById('filter-all-btn');
+      const filterWrongBtn = document.getElementById('filter-wrong-btn');
+
+      if (bigEl) bigEl.textContent = `${score100} 分`;
+      if (subEl) subEl.textContent = `共 ${QUESTIONS.length} 題情境題 · 答對 ${correctCount} 題`;
+      if (commentEl) commentEl.textContent = mastery.comment;
+      if (masteryTagEl) masteryTagEl.textContent = mastery.tag;
+
+      if (matrixEl) {
+        matrixEl.innerHTML = '';
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const isOk = state.answers[i] === QUESTIONS[i].correctIndex;
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'matrix-cell ' + (isOk ? 'matrix-cell--ok' : 'matrix-cell--bad');
+          cell.style.cursor = 'pointer';
+          cell.setAttribute('aria-label', `回看第 ${i + 1} 題`);
+          cell.innerHTML = `<span>Q0${i + 1}</span><span>${isOk ? '✓ 對' : '✕ 錯'}</span>`;
+          cell.onclick = function () {
+            reviewFromQuestion(i);
+          };
+          matrixEl.appendChild(cell);
+        }
+      }
+
+      if (breakdownEl) {
+        breakdownEl.innerHTML = '';
+        for (let l = 0; l < LESSONS.length; l++) {
+          const lesson = LESSONS[l];
+          let total = 0;
+          let ok = 0;
+          for (let qIdx = 0; qIdx < QUESTIONS.length; qIdx++) {
+            if (QUESTIONS[qIdx].lessonId === lesson.id) {
+              total++;
+              if (state.answers[qIdx] === QUESTIONS[qIdx].correctIndex) ok++;
+            }
+          }
+          const pct = total > 0 ? Math.round((ok / total) * 100) : 0;
+          const card = document.createElement('div');
+          card.className = 'lesson-card';
+          card.innerHTML = `
+            <h3 class="lesson-title">${lesson.title}</h3>
+            <div class="lesson-stat">${ok} / ${total} 題（${pct}%）</div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          `;
+          breakdownEl.appendChild(card);
+        }
+      }
+
+      if (filterAllBtn && filterWrongBtn) {
+        filterAllBtn.classList.toggle('is-active', state.reviewFilter === 'all');
+        filterWrongBtn.classList.toggle('is-active', state.reviewFilter === 'wrong');
+        const wrongCount = QUESTIONS.length - correctCount;
+        filterWrongBtn.textContent = `只看答錯題目（${wrongCount} 題）`;
+      }
+
+      if (reviewListEl) {
+        reviewListEl.innerHTML = '';
+        let shownCount = 0;
+
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const q = QUESTIONS[i];
+          const chosen = state.answers[i];
+          const isOk = chosen === q.correctIndex;
+          if (state.reviewFilter === 'wrong' && isOk) continue;
+
+          shownCount++;
+          const item = document.createElement('div');
+          item.className = 'review-item';
+
+          const topDiv = document.createElement('div');
+          topDiv.className = 'review-item-top';
+
+          const leftMeta = document.createElement('div');
+          leftMeta.className = 'q-tags';
+          const badge = document.createElement('span');
+          badge.className = 'review-badge ' + (isOk ? 'review-badge--ok' : 'review-badge--bad');
+          badge.textContent = isOk ? `Q0${i + 1} ✓ 答對` : `Q0${i + 1} ✕ 答錯`;
+
+          const lessonTag = document.createElement('span');
+          lessonTag.className = 'q-source-note';
+          lessonTag.textContent = `${q.lessonName} · ${q.cardRef}`;
+
+          leftMeta.appendChild(badge);
+          leftMeta.appendChild(lessonTag);
+
+          const jumpBtn = document.createElement('button');
+          jumpBtn.type = 'button';
+          jumpBtn.className = 'btn btn--ghost btn--sm';
+          jumpBtn.textContent = '查看單題卡片';
+          jumpBtn.onclick = function () {
+            reviewFromQuestion(i);
+          };
+
+          topDiv.appendChild(leftMeta);
+          topDiv.appendChild(jumpBtn);
+
+          const qText = document.createElement('p');
+          qText.className = 'review-q-text';
+          qText.textContent = `${q.scenario} ${q.prompt}`;
+
+          const ansRow = document.createElement('div');
+          ansRow.className = 'review-answers';
+          const chosenText = chosen !== null ? `${OPTION_KEYS[chosen]}. ${q.options[chosen]}` : '未作答';
+          const correctText = `${OPTION_KEYS[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+          ansRow.innerHTML = `<span><strong>你的選擇：</strong>${escapeHtml(chosenText)}</span><span><strong>正確答案：</strong>${escapeHtml(correctText)}</span>`;
+
+          const expP = document.createElement('p');
+          expP.className = 'review-explain';
+          expP.textContent = q.explanation;
+
+          const noteDiv = document.createElement('div');
+          noteDiv.className = 'takeaway-strip';
+          noteDiv.innerHTML = `<strong>小卡重點備忘：</strong>${escapeHtml(q.takeaway)}`;
+
+          item.appendChild(topDiv);
+          item.appendChild(qText);
+          item.appendChild(ansRow);
+          item.appendChild(expP);
+          item.appendChild(noteDiv);
+          reviewListEl.appendChild(item);
+        }
+
+        if (shownCount === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-review';
+          empty.textContent = '太棒了！這 8 題你全部答對，目前沒有答錯的題目。可以切換回「全部 8 題」再次溫習解析。';
+          reviewListEl.appendChild(empty);
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function render() {
+      const quizView = document.getElementById('quiz-view');
+      const summaryView = document.getElementById('summary-view');
+
+      renderStatusStrip();
+
+      if (state.view === 'summary' && allAnswered()) {
+        if (quizView) quizView.classList.add('is-hidden');
+        if (summaryView) summaryView.classList.remove('is-hidden');
+        renderSummary();
+      } else {
+        if (summaryView) summaryView.classList.add('is-hidden');
+        if (quizView) quizView.classList.remove('is-hidden');
+        renderQuiz();
+      }
+    }
+
+    // Keyboard shortcuts for smooth single-question flow
+    document.addEventListener('keydown', function (e) {
+      if (state.view !== 'quiz') return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+
+      const key = e.key.toUpperCase();
+      const map = { 'A': 0, 'B': 1, 'C': 2, 'D': 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+      if (Object.prototype.hasOwnProperty.call(map, key)) {
+        if (state.answers[state.currentIndex] === null) {
+          e.preventDefault();
+          selectOption(map[key]);
+        }
+      } else if (e.key === 'Enter' && state.answers[state.currentIndex] !== null) {
+        // Avoid double-triggering if focus is already on a button
+        if (tag !== 'button') {
+          e.preventDefault();
+          goToNext();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (state.currentIndex > 0) {
+          e.preventDefault();
+          goToPrev();
+        }
+      } else if (e.key === 'ArrowRight') {
+        if (state.answers[state.currentIndex] !== null) {
+          e.preventDefault();
+          goToNext();
+        }
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          sanitizeLoadedState(saved);
+        } catch (err) {
+          // Start fresh if getAppState fails
+        }
+      }
+      render();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

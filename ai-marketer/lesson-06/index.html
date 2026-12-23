@@ -120,10 +120,12 @@ a.lk{color:var(--gold2);}
 服裝：
 色票：
 氣質與表情：</div>
-<button class="copy" data-target="p12">複製</button><div class="tag">只給文字</div><div class="prompt" id="p13">請根據這張外型卡，畫一張角色三視圖：正面、側面、背面全身並排，淺灰色背景。</div>
-<button class="copy" data-target="p13">複製</button><div class="tag">文字＋參考圖（比較穩）</div><div class="prompt" id="p14">請根據這張外型卡和參考圖，畫一張角色三視圖：正面、側面、背面全身並排，淺灰色背景。請保持參考圖中的臉、髮型與整體樣貌。</div>
-<button class="copy" data-target="p14">複製</button><div class="tag">表情表（表情要跟著性格走）</div><div class="prompt" id="p15">用同一個角色，畫一張 2×3 的表情表：＿＿、＿＿、＿＿、＿＿、＿＿、＿＿。</div>
-<button class="copy" data-target="p15">複製</button><div class="check">✓ 畫錯了，就把跑掉的特徵寫得更具體，補回設定卡。越抽象的詞，越容易跑掉。</div>
+<button class="copy" data-target="p12">複製</button><div class="tag">三視圖（一起畫）</div><div class="prompt" id="p13">請根據這張外型卡，畫一張角色三視圖：正面、側面、背面全身並排，淺灰色背景。</div>
+<button class="copy" data-target="p13">複製</button><div class="hint">頭像和全身<b style="color:var(--orange)">分開畫，比較準</b>：全身塞在一張圖裡，臉會小到看不清楚。</div><div class="tag">頭像三視圖（比臉、比眼睛）</div><div class="prompt" id="p14">請根據這張外型卡，畫一張角色的頭像三視圖：胸口以上的正面、側面、背面並排，臉部清楚，淺灰色背景。</div>
+<button class="copy" data-target="p14">複製</button><div class="tag">全身三視圖（比服裝、比身高比例）</div><div class="prompt" id="p15">請根據這張外型卡，畫一張同一個角色的全身三視圖：正面、側面、背面並排，站姿自然，淺灰色背景。重點是服裝、比例和髮長，三面要是同一個人。</div>
+<button class="copy" data-target="p15">複製</button><div class="tag">有參考圖的話（比較穩）</div><div class="prompt" id="p16">請保持參考圖中的臉、髮型與整體樣貌。</div>
+<button class="copy" data-target="p16">複製</button><div class="hint">參考圖給什麼，AI 就學什麼：<b style="color:var(--orange)">年紀、衣服、姿勢</b>都會被學走，定裝照要挑對。</div><div class="tag">表情表（表情要跟著性格走）</div><div class="prompt" id="p17">請根據這張外型卡，畫一張 2×3 的表情表：同一個人、同樣的服裝和光線，六格都是胸口以上的特寫，背景是素色。六種表情依序是：＿＿、＿＿、＿＿、＿＿、＿＿、＿＿。所有表情都要符合角色的性格，不要誇張。</div>
+<button class="copy" data-target="p17">複製</button><div class="check">✓ 畫錯了，就把跑掉的特徵寫得更具體，補回設定卡。例如「修長」改成「9 頭身，腿長超過身高一半」。比例和臉，用參考圖講最快。</div>
 </section>
 <section id="s06"><h2><span class="no">06</span>聲音描述範本</h2>
 <table class="path"><tr><th>寫什麼</th><th>例子</th></tr>
@@ -131,16 +133,20 @@ a.lk{color:var(--gold2);}
 <tr><td>速度</td><td>很慢，不急</td></tr>
 <tr><td>停頓</td><td>刻意、從容的停頓</td></tr>
 <tr><td>態度</td><td>冷靜、篤定，從不需要提高音量</td></tr>
-<tr><td>不要什麼</td><td>不要刻意壓低、不要像老人、不要像機器人、不要戲劇化</td></tr></table><div class="prompt" id="p16">幫我把這段聲音描述翻成英文，給 AI 影片工具用：音色＿＿，速度＿＿，停頓＿＿，態度＿＿，不要＿＿。</div>
-<button class="copy" data-target="p16">複製</button><div class="check">✓ 只寫想要的，AI 常常用力過頭；寫出不要的，才擋得住。</div>
+<tr><td>不要什麼</td><td>不要刻意壓低、不要像老人、不要像機器人、不要戲劇化</td></tr></table><div class="prompt" id="p18">幫我把這段聲音描述翻成英文，給 AI 影片工具用：音色＿＿，速度＿＿，停頓＿＿，態度＿＿，不要＿＿。</div>
+<button class="copy" data-target="p18">複製</button><div class="tag">老師的成功版（英文＋中文）</div><div class="data" id="p19">Deep, calm male voice with a subtle gravelly rasp and quiet, effortless authority. Very slow, unhurried pacing with deliberate, unbothered pauses. Composed and grounded rather than theatrical, speaking softly with the unshakable confidence of someone completely in control, never needing to raise his voice to command attention.
+
+低沉、冷靜的男聲，帶一點細微的沙啞，有一種安靜、不費力的權威感。速度很慢、不急不徐，停頓刻意而從容。沉著穩重，而不是戲劇化；說話很輕，卻帶著完全掌控局面的自信，從來不需要提高音量，就能讓所有人注意他。</div>
+<button class="copy" data-target="p19">複製</button><div class="hint">在 Google Flow：角色 → 選取語音 → <b style="color:var(--orange)">先挑一個內建聲音</b> → 填「對話範例」和「自訂風格」→ 試聽 → 新增至角色。</div><div class="check">✓ 只寫想要的，AI 常常用力過頭；寫出不要的，才擋得住。</div>
 </section>
 <section id="s07"><h2><span class="no">07</span>一個地方，也能變成角色</h2>
-<div class="hint">家鄉、旅遊地、常去的老街都可以。四種做法：地形、地名＋特產、交通路線、在地生態。</div><div class="prompt" id="p17">我想幫「＿＿＿」做一個導覽角色。請先列出 5 個有特色的東西（地形、特產、古蹟、傳說、在地生活都可以），再挑一個最有趣的變成角色，用十個欄位寫成設定卡：一句話、性格、不能變的三個特徵、色票、辨識元素、核心動機、代表動作、登場方式、聲音、秘密。最後寫出他會帶遊客去的三個地方。</div>
-<button class="copy" data-target="p17">複製</button>
+<div class="hint">家鄉、旅遊地、常去的老街都可以。四種做法：地形、地名＋特產、交通路線、在地生態。</div><div class="tag">第一則：先寫設定卡</div><div class="prompt" id="p20">我想幫「＿＿＿」做一個導覽角色。請先列出 5 個有特色的東西（地形、特產、古蹟、傳說、在地生活都可以），再挑一個最有趣的變成角色，用十個欄位寫成設定卡：一句話、性格、不能變的三個特徵、色票、辨識元素、核心動機、代表動作、登場方式、聲音、秘密。最後寫出他會帶遊客去的三個地方。</div>
+<button class="copy" data-target="p20">複製</button><div class="tag">第二則：在同一串對話，畫出角色</div><div class="prompt" id="p21">根據這張設定卡，畫出這個角色。</div>
+<button class="copy" data-target="p21">複製</button><div class="check">✓ AI 寫的地點和傳說，<b>要自己查證</b>。它也可能上網找圖，網路上別人畫的角色不能直接拿來用。</div>
 </section>
 <section id="s08"><h2><span class="no">08</span>讓設定卡變成可以點的角色（加碼）</h2>
-<div class="hint">貼完設定卡之後，在 Claude 接著貼這段。</div><div class="prompt" id="p18">根據這張設定卡，做一個可以互動的角色小網頁：畫面中間是角色，下方有五個按鈕（例如：打招呼、問秘密、給他東西……），點下去角色會用他的口吻回一句話，表情或動作也會跟著變。</div>
-<button class="copy" data-target="p18">複製</button>
+<div class="hint">把設定卡貼到 Claude 或 Gemini，再接著貼這段。用 Gemini 的話，<b style="color:var(--orange)">先在輸入框下面打開 Canvas</b>，它才會直接做出可以點的網頁。</div><div class="prompt" id="p22">根據這張設定卡，做一個可以互動的角色小網頁：畫面中間是角色，下方有五個按鈕（例如：打招呼、問秘密、給他東西……），點下去角色會用他的口吻回一句話，表情或動作也會跟著變。</div>
+<button class="copy" data-target="p22">複製</button>
 </section>
 <section id="s09"><h2><span class="no">09</span>常用網址</h2>
 <table class="path"><tr><th>要做什麼</th><th>網址</th></tr>
